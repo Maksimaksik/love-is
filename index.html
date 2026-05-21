@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для моей самой любимой девочки</title>
+    <style>
+        /* ЦВЕТОВАЯ ПАЛИТРА ИЗ ТВОЕГО СКРИНШОТА */
+        :root {
+            --bg-dark: #0d060d;       /* Глубокий темный/черный */
+            --purple-dark: #3d234d;   /* Насыщенный фиолетовый */
+            --berry: #a3567e;         /* Ягодный матовый */
+            --pink: #e0829f;          /* Нежно-розовый */
+            --cream: #f4d6be;         /* Кремовый/бежевый акцент */
+            --text-light: #ffffff;
+            --text-muted: #f4d6becc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* ШАПКА САЙТА (МЕНЮ) */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(13, 6, 13, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(224, 130, 159, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            color: var(--pink);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .logo:hover {
+            transform: scale(1.1);
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--pink);
+        }
+
+        /* Индикатор под активной ссылкой */
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--pink);
+            transition: width 0.3s ease;
+        }
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        /* СТРАНИЦЫ (СЕКЦИИ) */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 100px 20px 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .page.active {
+            display: block !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* КНОПКИ */
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--pink), var(--berry));
+            color: var(--text-light);
+            border: none;
+            padding: 14px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 30px; /* Округлые контуры */
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(224, 130, 159, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-top: 25px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(224, 130, 159, 0.5);
+            background: linear-gradient(135deg, var(--berry), var(--purple-dark));
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        /* 1. ГЛАВНАЯ СТРАНИЦА */
+        #home {
+            background: radial-gradient(circle at center, var(--purple-dark) 0%, var(--bg-dark) 70%);
+        }
+
+        .home-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: calc(100vh - 160px);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 0 20px rgba(224, 130, 159, 0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--cream);
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .cat-sticker {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            animation: heartBeat 2s infinite ease-in-out;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* 2. СТРАНИЦА О НАС */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-top: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #f0f0f0;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .image-frame {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .photo-polaroid {
+            background: linear-gradient(145deg, #1a1021, #0d060d);
+            padding: 15px 15px 40px 15px;
+            border-radius: 16px; /* Закругления */
+            border: 2px solid var(--berry);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+            max-width: 100%;
+            width: 400px;
+        }
+
+        .photo-polaroid:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .photo-polaroid img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* 3. СТРАНИЦА ПЕРВОЕ СВИДАНИЕ */
+        .date-title-block {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .date-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            background: rgba(61, 35, 77, 0.2);
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid rgba(224, 130, 159, 0.2);
+        }
+
+        .date-badge {
+            background: var(--purple-dark);
+            color: var(--cream);
+            padding: 8px 18px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            border: 1px solid var(--pink);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--pink);
+            margin-bottom: 10px;
+        }
+
+        /* 4. СТРАНИЦА МОМЕНТЫ */
+        .moments-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .moment-card {
+            background: linear-gradient(135deg, rgba(61, 35, 77, 0.3), rgba(13, 6, 13, 0.8));
+            border-radius: 20px; /* Закругленные карточки */
+            border: 1px solid rgba(163, 86, 126, 0.3);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .moment-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--pink);
+            box-shadow: 0 8px 25px rgba(224, 130, 159, 0.2);
+        }
+
+        .moment-img-wrapper {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .moment-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .moment-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .moment-content {
+            padding: 20px;
+        }
+
+        .moment-card h3 {
+            color: var(--cream);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .moment-card p {
+            color: #d1cbd4;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ ТЕЛЕФОНОВ */
+        @media (max-width: 900px) {
+            .moments-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .about-container, .date-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .image-frame {
+                order: -1; /* Фото теперь сверху на мобилках */
+            }
+            .hero-title {
+                font-size: 2.3rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .moments-grid {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                gap: 10px;
+            }
+            nav a {
+                font-size: 13px;
+            }
+            .logo {
+                display: none; /* Убираем логотип на мелких экранах чтобы влезло меню */
+            }
+            .nav-container {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo" onclick="navigateTo('home')">❤️</div>
+            <nav>
+                <a id="nav-home" class="active" onclick="navigateTo('home')">Главная</a>
+                <a id="nav-about" onclick="navigateTo('about')">О нас</a>
+                <a id="nav-date" onclick="navigateTo('date')">Первое свидание</a>
+                <a id="nav-moments" onclick="navigateTo('moments')">Моменты</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="page active">
+        <div class="home-content">
+            <div class="cat-sticker">🐱✨</div>
+            
+            <h1 class="hero-title">Небольшая страничка для моей девочки</h1>
+            
+            <p class="hero-subtitle">Производство by вредина mc котеночек</p>
+            
+            <button class="btn-primary" onclick="navigateTo('about')">Начнем?)))))</button>
+        </div>
+    </section>
+
+    <section id="about" class="page">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 30px;">О нас 🌸</h2>
+        <div class="about-container">
+            
+            <div class="about-text">
+                <p>Это была наша самая первая фотография, она была сделана в мае 22 числа в 21:26 вечера</p>
+                <p>Вот это мы. В будущем солнышко и котеночек. В тот момент это был первый день наших отношений, тогда мы еще были на стадии как собачки попки друг друга нохают, узнают друг друга, мы начали свой долгий сложный, грустный и веселый, смешной и обидчивый путь в будущее, в котром мы не ошиблись, старались, хоть и не всегда получалось, обижались на друг друга, мало говорили, но мы прошли это, и по сей день проходим и так же остаемся рядом друг с другом</p>
+            </div>
+            
+            <div class="image-frame">
+                <div class="photo-polaroid">
+                    <img src="about.jpg" alt="О нас">
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="date" class="page">
+        <div class="date-title-block">
+            <h2 class="section-title">День начала нашей истории которая будет продолжатся вечность)</h2>
+        </div>
+        
+        <div class="date-container">
+            <div class="image-frame" style="flex: 1.2;">
+                <div class="photo-polaroid" style="transform: rotate(1deg); width: 100%;">
+                    <img src="date.jpg" alt="О нас">
+                </div>
+            </div>
+            
+            <div class="date-content-block" style="flex: 1;">
+                <div class="date-badge">
+                    📅 Дата: 05.05.2024
+                </div>
+                
+                <div class="about-text">
+                    <p>Помню этот день как сегодня, я сижу дома думаю что как обычно пойду гулять с Артемом, но у тебя были на меня были другие планы</p>
+                    <p>Я уже выхожу с дома переписываюсь с тобой, уже встретился с другом, мы гуляли как ничего будто и не случилось, но произошел хороший казус ты написала что ты у меня на районе, и у меня закралась мысль "а может предложить погулять?" После этой мысли уже загорелось желание встретится, я подумал и предложил тебе встретится, ты ответила с интересом(наверное хихикала там;), мы пошли к тебе на встречу. Для нас наша первая встреча была очень стеснительной особенно с твоей стороны))), мы не знали что делать, что говорить, как будто из головы все повылетало, но это было не так страшно, и не помешало провести нашу первую встречу  "ps. жалко что не вдвоем", мы прекрасно провели время, хоть и разговор было вести не так легко, это нам не помешало. Мне кажется что в тот момент мы даже не представляли что за твоим поступком "у меня почта на твоем районе" получится большая история которая продолжается уже как 2 года, и будет продолжаться бесконечно 🥰</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="moments" class="page">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 10px;">Наши важные моменты 💫</h2>
+        <p style="text-align: center; color: var(--cream); margin-bottom: 20px;">6 незабываемых моментов которые будут греть наше сердце</p>
+        
+        <div class="moments-grid">
+            
+            <div class="moment-card">
+                <div class="moment-img-wrapper">
+                    <img src="moment1.jpg" alt="О нас">
+                </div>
+                <div class="moment-content">
+                    <h3>Первый поход в аква парк</h3>
+                    <p>В этот день мы очень активно и весело провели время, мы целый день катались на горках бегали по всему аквапарку, а под конец уставшие сидели возле джакузи и не хотели никуда уезжать, мне очень запомнился этот день, для меня он один из самых веселых, развлекательных дней за все наше проведенное время вместе</p>
+                </div>
+            </div>
+
+            <div class="moment-card">
+                <div class="moment-img-wrapper">
+                    <img src="moment2.jpg" alt="О нас">
+                </div>
+                <div class="moment-content">
+                    <h3>Наша первая готовка</h3>
+                    <p>Тут мы в первые решили поготовить, наше решение приготовить пиццу по обоюдному согласию, делали тесто нарезали все, катали тесто, слушали музыку, делали смешные фото, и самое главное хорошо проводили время вместе, я думаю для нас этот день тоже останется особенным </p>
+                </div>
+            </div>
+
+            <div class="moment-card">
+                <div class="moment-img-wrapper">
+                    <img src="moment3.jpg" alt="О нас">
+                </div>
+                <div class="moment-content">
+                    <h3>Наш первый рассвет</h3>
+                    <p>Это был наш первый рассвет который мы встретили вместе, хоть я и не полноценно помню этот день, но смотря на фотграфию она у меня вызывает очень теплое воспоминание, в которое хочется окунутся в головой, и очутится в ту секунду, в тот час, в тот день когда это было, хочется ощутить это еще раз</p>
+                </div>
+            </div>
+
+            <div class="moment-card">
+                <div class="moment-img-wrapper">
+                    <img src="moment4.jpg" alt="О нас">
+                </div>
+                <div class="moment-content">
+                    <h3>Наша первая фотосессия</h3>
+                    <p>Тогда для нас это было что то не обычное, потому что мы ни разу тогда не устраивали фотосессию, можно сказать как открытие, все наши совместные фото, без разницы какие, домашние, у моря, в заведении, да хоть в деревне, пересматривая их нас будут долго греть эти воспоминания, тот день мы провели прекрасно , повеселились, пофоткались, и самое главное получили таике хорошие воспоминания</p>
+                </div>
+            </div>
+
+            <div class="moment-card">
+                <div class="moment-img-wrapper">
+                    <img src="moment5.jpg" alt="О нас">
+                </div>
+                <div class="moment-content">
+                    <h3>Наши совместные покатушки</h3>
+                    <p>Тот день был буквально самый обычным, до того момента как мы сели в машину, это были по настоящему искренние эмоции, и мечтания о будущем, как мы будем кататься на нашей машинине, как будем ездить в другие города, встречать закаты и рассветы где нибудь за городом, в тот момент мы были полны эмоций, и так не хотелось чтобы они заканчивались, но я думаю что это была не первая наша поездка, следующие будут более грандиозные)</p>
+                </div>
+            </div>
+
+            <div class="moment-card">
+                <div class="moment-img-wrapper">
+                    <img src="moment6.jpg" alt="О нас">
+                </div>
+                <div class="moment-content">
+                    <h3>Наш первый тренд</h3>
+                    <p>Этот тик ток это можно сказать как начало наших отношений, сближение, доверие, мы только начинаем привыкать к друг другу не понимая что через 2 года у нас будут такие крепкие отношения, не смотря на все сложности, мы каждый день выбираем друг друга, и я очень сильно надеюсь на то что это созранится на всегда</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        function navigateTo(pageId) {
+            // Находим все страницы на сайте
+            var pages = document.querySelectorAll('.page');
+            
+            // Находим все элементы навигации в меню
+            var navLinks = document.querySelectorAll('nav a');
+            
+            // Скрываем все страницы удалением класса active
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].classList.remove('active');
+            }
+            
+            // Убираем подсветку со всех пунктов меню
+            for (var j = 0; j < navLinks.length; j++) {
+                navLinks[j].classList.remove('active');
+            }
+            
+            // Показываем нужную страницу
+            var targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            // Подсвечиваем активный пункт меню
+            var activeNavLink = document.getElementById('nav-' + pageId);
+            if (activeNavLink) {
+                activeNavLink.classList.add('active');
+            }
+
+            // Мягко скроллим страницу на самый верх при переключении
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
